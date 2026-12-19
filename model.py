@@ -7,6 +7,6 @@ def create_model():
         weights=models.ResNet18_Weights.DEFAULT
     )
 
-    model.fc = nn.Linear(512, 10)
+    model.fc = nn.Linear(512, 5)
 
     return model

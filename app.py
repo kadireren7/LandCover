@@ -10,11 +10,7 @@ from model import create_model
 
 st.set_page_config(page_title="LandCover", layout="wide")
 
-classes = [
-    "AnnualCrop", "Forest", "HerbaceousVegetation",
-    "Highway", "Industrial", "Pasture", "PermanentCrop",
-    "Residential", "River", "SeaLake"
-]
+classes = ["AnnualCrop", "Forest", "Industrial", "Residential", "SeaLake"]
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 

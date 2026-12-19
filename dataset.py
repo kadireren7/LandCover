@@ -12,14 +12,23 @@ transform = transforms.Compose([
     )
 ])
 
+classes = ["AnnualCrop", "Forest", "Industrial", "Residential", "SeaLake"]
+
 dataset = datasets.ImageFolder(
     "data/Dataset",
     transform=transform
 )
 
+dataset.samples = [
+    (path, classes.index(dataset.classes[label]))
+    for path, label in dataset.samples
+    if dataset.classes[label] in classes
+]
+dataset.classes = classes
+
 train_data, val_data, test_data = random_split(
     dataset,
-    [18900, 4050, 4050],
+    [0.7, 0.15, 0.15],
     generator=torch.Generator().manual_seed(42)
 )
 
